@@ -29,3 +29,11 @@ A running record of what has been built and decided, so any new session (or pers
 ## 2026-11-29: Repository renamed
 - The GitHub repository was renamed from `Experts21` to **`DoggyDayCare`** (`https://github.com/Yelyzaveta-Lukina/DoggyDayCare`). Nothing in the project depends on the name; old links redirect.
 - Where to start next session: read `CLAUDE.md`, this log and `docs/README.md`. Open threads are listed under Session 1 above (orchestrated review of the Wynwood offer, the missing Brickell document, replacing sample documents with real ones, a live API-key test of `sdk/ask-rosa.mjs`).
+
+## 2026-11-29: Session 3 (post-rename clean-up)
+- `CLAUDE.md` title updated from "Experts21" to **DoggyDayCare**. A search found no other references to the old name (the git remote already points to `DoggyDayCare`; the Rosa export zip had none).
+- `docs/expert-roster.md`: R01 is now labelled **Engagement Lead** (strategy and go/no-go), not "orchestrator". Routing is done by `expert-orchestrator` (R20). S01 is now counted as used by all 21 agents.
+- `docs/README.md`: replaced the superseded "Suggested agent roster" with a pointer to `expert-roster.md`, `CLAUDE.md` and this log.
+- Added a `.gitignore` (`node_modules/`, `.env`, `.claude/settings.local.json`, OS files) so `npm install` in `sdk/` and local secrets are never committed.
+- Checked: validator OK (21 agents, 34 skills), and the Rosa export matches the live files (no rebuild needed).
+- **Ready for the next step.** Open threads are unchanged: (1) `/consult-experts` on the Wynwood offer; (2) add the Brickell lease document if it exists; (3) replace the sample documents with real ones; (4) do a live API-key test of `sdk/ask-rosa.mjs`; (5) work through the open questions in `docs/0X`.

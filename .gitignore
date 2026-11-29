@@ -1,0 +1,13 @@
+# Node (sdk/)
+node_modules/
+npm-debug.log*
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

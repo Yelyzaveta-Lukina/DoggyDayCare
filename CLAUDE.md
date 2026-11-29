@@ -1,4 +1,4 @@
-# Experts21: Miami Doggy Day Care Expert Team
+# DoggyDayCare: Miami Doggy Day Care Expert Team
 
 This project is a **team of Claude Code expert agents** that advise a consultant planning a **doggy day care in Miami, Florida (Miami-Dade County)**. The agents share one research pack (`docs/`) and a library of reusable skills. An orchestrator combines their work into single answers, and a meta agent maintains the team.
 

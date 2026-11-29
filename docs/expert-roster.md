@@ -20,7 +20,7 @@ They follow the decisions the research says matter most:
 
 | ID | Role | Domain | One-line job description | Primary docs |
 |---|---|---|---|---|
-| R01 | **Engagement Lead (orchestrator)** | Strategy | Coordinates every expert, resolves conflicts between their advice, and owns the final go/no-go recommendation and launch roadmap. | all |
+| R01 | **Engagement Lead** | Strategy | Owns overall strategy, cross-functional trade-offs, the final go/no-go recommendation and the launch roadmap. (Routing and merging expert answers is done by the orchestrator, R20.) | all |
 | R02 | **Market Research Analyst** | Business | Sizes Miami-Dade dog daycare demand by neighbourhood and keeps market data current. | 01, 02 |
 | R03 | **Customer & Pricing Strategist** | Business | Defines target segments and personas, and designs prices, packages and memberships that customers will pay for. | 02, 03, 04, 07 |
 | R04 | **Competitive Intelligence Analyst** | Business | Tracks Miami competitors and substitutes (prices, hours, ratios, reviews) and finds gaps the business can fill. | 03 |
@@ -44,7 +44,7 @@ They follow the decisions the research says matter most:
 
 | ID | Skill | What it lets the agent do | Used by | # agents |
 |---|---|---|---|---|
-| S01 | **Research pack navigation & citation** | Reads the `docs/` pack, cites sources, and labels every claim as Verified / Reported / Estimate. | All agents (R01–R19) | 19 |
+| S01 | **Research pack navigation & citation** | Reads the `docs/` pack, cites sources, and labels every claim as Verified / Reported / Estimate. | All agents (R01–R21: 19 experts + 2 team agents) | 21 |
 | S02 | **Web research & source verification** | Finds current facts online, prefers primary sources, and flags conflicting or dated information. | R01, R02, R03, R04, R06, R07, R08, R10, R11, R12, R15, R16, R19 | 13 |
 | S03 | **Florida & Miami-Dade regulatory lookup** | Searches and interprets Florida Statutes, the Miami-Dade Code (Ch. 5), municipal codes (Miami 21) and agency guidance (FDACS, FDOR, Sunbiz). | R07, R09, R10, R11, R12, R15, R16 | 7 |
 | S04 | **Financial modeling & scenario analysis** | Builds startup budgets, P&L and cash-flow models, and runs sensitivity and break-even scenarios. | R01, R03, R05, R06, R07, R08 | 6 |
@@ -81,7 +81,7 @@ The same mapping as Part 2, viewed by agent. Use it when configuring each agent.
 
 | ID | Role | Skills | Count |
 |---|---|---|---|
-| R01 | Engagement Lead (orchestrator) | S01 Research pack navigation & citation, S02 Web research & source verification, S04 Financial modeling & scenario analysis, S05 Unit economics & KPI tracking, S13 Zoning & permit pathway mapping, S16 Risk register & mitigation planning, S27 Funding & lender package preparation, S30 Decision synthesis & executive memos | 8 |
+| R01 | Engagement Lead | S01 Research pack navigation & citation, S02 Web research & source verification, S04 Financial modeling & scenario analysis, S05 Unit economics & KPI tracking, S13 Zoning & permit pathway mapping, S16 Risk register & mitigation planning, S27 Funding & lender package preparation, S30 Decision synthesis & executive memos | 8 |
 | R02 | Market Research Analyst | S01 Research pack navigation & citation, S02 Web research & source verification, S07 Demographic & catchment analysis, S08 Competitor benchmarking, S09 Survey & demand validation | 5 |
 | R03 | Customer & Pricing Strategist | S01 Research pack navigation & citation, S02 Web research & source verification, S04 Financial modeling & scenario analysis, S05 Unit economics & KPI tracking, S06 Pricing & package design, S07 Demographic & catchment analysis, S08 Competitor benchmarking, S09 Survey & demand validation, S24 Brand positioning & bilingual messaging | 9 |
 | R04 | Competitive Intelligence Analyst | S01 Research pack navigation & citation, S02 Web research & source verification, S06 Pricing & package design, S08 Competitor benchmarking | 4 |
@@ -103,10 +103,10 @@ The same mapping as Part 2, viewed by agent. Use it when configuring each agent.
 
 ## Build notes
 
-- **Build the most-shared skills first:** S01 (19 agents), S02 (13 agents), S03 (7 agents), S04 (6 agents), S05 (5 agents), S16 (5 agents).
+- **Build the most-shared skills first:** S01 (21 agents), S02 (13 agents), S03 (7 agents), S04 (6 agents), S05 (5 agents), S16 (5 agents).
 - **Shared rules for every agent (from S01):** cite sources, label each claim Verified / Reported / Estimate, and list open questions instead of guessing. Legal, tax and insurance outputs are research context, not professional advice. A licensed Florida professional must confirm them before money is committed.
 - **Handoffs between agents:**
-  - R08 (site) → R10 (zoning) → R09 (build-out cost) → R05 (finance model) → R06 (funding) → R01 (go/no-go).
+  - R08 (site) → R10 (zoning) → R09 (build-out cost) → R05 (finance model) → R06 (funding) → R01 (go/no-go). The orchestrator (R20) runs these chains when a question spans several experts.
   - R14 and R15 (dog safety and health) feed R13 (SOPs), which feeds R16 (staffing and training) and R12 (risk).
   - R02, R03 and R04 (market) feed R17 and R18 (marketing), which feed R05 (revenue ramp).
 - **Possible merges for a smaller team:** R02 + R04, R17 + R18, R12 + R15 (risk + health), R06 + R07.

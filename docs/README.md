@@ -43,14 +43,6 @@ Each file ends with **Open questions**: things that need a phone call, a site vi
 6. **Labour is the largest ongoing cost.** Florida's minimum wage is **$15/hr from 30 Sep 2026**. Animal caretakers in the Miami metro averaged $17.45/hr (BLS, May 2023). Industry norm is about **1 handler per 10–15 dogs** in group play.
 7. **The biggest risks** are dog fights and injuries (and the liability and reputation damage that follow), contagious disease (Miami-Dade had a canine pneumovirus outbreak in 2022 and the county advised owners to avoid daycares), hurricanes and extreme heat, being unable to find a property zoned for the use, and labour cost and staff turnover.
 
-## Suggested agent roster (for the next phase)
+## The expert team
 
-> Superseded by the fuller roster in [expert-roster.md](expert-roster.md). The short list below is kept for reference.
-
-- **Strategy / CEO agent**: decides go/no-go, location and positioning (reads everything).
-- **Finance agent**: builds the startup budget, P&L and break-even model (01, 04, 06).
-- **Legal & compliance agent**: entity setup, zoning, permits, contracts and waivers (05, 08).
-- **Real estate agent**: site selection and lease negotiation (01, 02, 04, 05).
-- **Operations agent**: facility layout, SOPs, intake and temperament testing, health protocols (05, 06, 08).
-- **HR agent**: hiring, training and retention (06).
-- **Marketing agent**: brand, pricing, launch plan and customer retention (02, 03, 07).
+The team built on this research pack (19 experts, the orchestrator and the meta agent) is defined in [expert-roster.md](expert-roster.md) and the root `CLAUDE.md`. To resume work, start with [progress-log.md](progress-log.md).
