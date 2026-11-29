@@ -94,6 +94,15 @@ Whole-team runs take longer and use more tokens. Keep them for major milestones.
 
 ---
 
+## 4. In a browser (web app)
+
+The same team is available as a web chat in `web/`, deployed on Netlify (setup: [`web/README.md`](../web/README.md)).
+- **One expert:** click an agent in the sidebar. It shows each agent's name, role, personality and model.
+- **Whole team:** click **Ask the whole team**. Marisol picks the experts, runs them (in parallel, or in sequence where one needs another's answer) and merges one answer. Click an expert in the progress panel to see their individual brief.
+- Web agents have no tools: they answer from their instructions, skills, knowledge folder and the research pack, all built in at deploy time. They can't search the web or save deliverables, and each answer must finish within about a minute.
+
+---
+
 ## Other useful commands
 
 | Command | What it does |

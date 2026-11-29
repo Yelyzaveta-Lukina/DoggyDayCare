@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.netlify/
+# Generated at build time from the repo (server-data holds full prompts and knowledge files)
+src/generated/
+server-data/

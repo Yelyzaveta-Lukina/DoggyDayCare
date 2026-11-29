@@ -13,6 +13,8 @@ knowledge/<agent>/        Each agent's private knowledge folder (read before eve
 deliverables/<agent>/     Where agents write files when asked (created on demand)
 sdk/                      Node.js Claude Agent SDK script to ask Rosa from the command line (see sdk/README.md)
 exports/                  Standalone claude.ai skill packages (e.g. Rosa)
+web/                      React web app to chat with any agent or the whole team; deploys to Netlify (see web/README.md)
+netlify.toml              Netlify build settings for web/ (API key lives only in Netlify's ANTHROPIC_API_KEY)
 ```
 
 ## How to use the team
@@ -26,6 +28,7 @@ Example prompts are in [`docs/how-to-talk-to-your-experts.md`](docs/how-to-talk-
 | A new expert or skill, or to improve existing ones | `/improve-team add an expert on grooming services`, or "Use the team-builder to …" |
 | The whole session to run as the orchestrator | `claude --agent expert-orchestrator` |
 | To check the team's wiring | `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py` |
+| To chat with the team in a browser | Deploy `web/` to Netlify (steps in `web/README.md`). The app is built from `.claude/agents/`, `knowledge/` and `docs/`, so pushing changes to them updates it |
 
 **Routing rule for the main conversation:** send questions about the daycare project that span more than one domain (or where you're unsure who should answer) to `expert-orchestrator`. Single-domain questions can go straight to the matching expert. The orchestrator can call experts (nesting is allowed up to 3 levels). Experts cannot spawn agents (`disallowedTools: Agent`); they list handoffs instead.
 
@@ -70,6 +73,6 @@ Why each agent has its model, and each persona's voice and working style, are in
 ## Maintaining the team
 
 - Use `team-builder` (or `/improve-team`) for changes. It follows the `agent-skill-authoring` skill.
-- When adding or renaming an agent, update all four together: the agent file, the routing table in `.claude/skills/expert-team-orchestration/SKILL.md`, `docs/expert-roster.md`, and the team table above.
+- When adding or renaming an agent, update all four together: the agent file, the routing table in `.claude/skills/expert-team-orchestration/SKILL.md`, `docs/expert-roster.md`, and the team table above. The web app picks up agents automatically (it needs a `## Persona` section with `Your name is **Name**`, `**Voice:**` and `**Working style:**`); run `cd web && npm run build` to check.
 - Keep the team at **10–50 agents** and each agent at ≤ 32 preloaded skills. Run the validator before committing.
 - Formats follow the official docs: [subagents](https://code.claude.com/docs/en/sub-agents) and [skills](https://code.claude.com/docs/en/skills).

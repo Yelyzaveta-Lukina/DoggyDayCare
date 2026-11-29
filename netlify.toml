@@ -1,0 +1,28 @@
+# Netlify builds the expert-team web app in web/ with no extra settings in the Netlify UI.
+# The only thing to add in Netlify is the ANTHROPIC_API_KEY environment variable (see web/README.md).
+
+[build]
+  base = "web"                     # everything below is relative to web/
+  command = "npm run build"        # reads ../.claude, ../knowledge, ../docs, then builds with Vite
+  publish = "dist"
+  functions = "netlify/functions"  # chat.mjs -> /api/chat (calls the Claude API server-side)
+  # With a base directory, Netlify skips builds when nothing in web/ changed. Also rebuild when
+  # an agent, skill, knowledge file or research doc changes, because the app is built from them.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../.claude ../knowledge ../docs ../CLAUDE.md"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# No redirects needed: the app is a single page at /, and the function serves /api/chat itself
+# (path set in web/netlify/functions/chat.mjs).
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Robots-Tag = "noindex"
