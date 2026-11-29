@@ -11,6 +11,8 @@ docs/expert-roster.md     The roster: roles, skills, which agent uses which skil
 .claude/skills/           34 project skills (30 domain + 2 team + 2 entry points)
 knowledge/<agent>/        Each agent's private knowledge folder (read before every answer; README says what belongs)
 deliverables/<agent>/     Where agents write files when asked (created on demand)
+sdk/                      Node.js Claude Agent SDK script to ask Rosa from the command line (see sdk/README.md)
+exports/                  Standalone claude.ai skill packages (e.g. Rosa)
 ```
 
 ## How to use the team
