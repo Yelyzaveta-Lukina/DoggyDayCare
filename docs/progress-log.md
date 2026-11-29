@@ -20,3 +20,7 @@ A running record of what has been built and decided, so any new session (or pers
 - A Brickell lease document was mentioned but was never committed to GitHub. Add it to `knowledge/real-estate-site-advisor/` if it exists.
 - Replace the sample documents with real quotes and listings as they arrive.
 - Open questions remain in each `docs/0X` file (e.g. confirming the state law behind the county licence change, and franchise presence in Miami-Dade).
+
+## 2026-11-29: Session 2
+- Packaged Rosa (`real-estate-site-advisor`) as a standalone claude.ai skill: `exports/rosa-real-estate-site-advisor.zip`, with the unzipped source in `exports/rosa-real-estate-site-advisor/`. It contains Rosa's persona and instructions (`SKILL.md`), her 7 skills as `methods/`, her knowledge files plus the Wynwood lease review (`knowledge/`), and the 6 research files she relies on (`research/`). Upload it in Claude under Customize > Skills.
+- The package is a snapshot. If Rosa's agent, skills or knowledge change, rebuild the zip.
